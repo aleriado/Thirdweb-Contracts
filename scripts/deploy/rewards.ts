@@ -1,8 +1,12 @@
-import { run, ethers } from "hardhat";
+import hre, { run, ethers } from "hardhat";
 import { Contract, ContractFactory } from "ethers";
 
-import { getContractAddress } from "../../utils/contracts";
+import addresses from "../../utils/address.json";
 import { getTxOptions } from "../../utils/txOptions";
+import { getContractAddress } from "../../utils/contracts";
+
+import * as fs from "fs";
+import * as path from "path";
 
 async function main() {
   await run("compile");
@@ -16,7 +20,7 @@ async function main() {
   console.log(`Deploying contracts with account: ${await deployer.getAddress()} to chain: ${chainId}`);
 
   // Get `Pack.sol` address + tx option
-  const packAddress: string = (await getContractAddress("pack", chainId) as string);
+  const packAddress: string = (await getContractAddress("pack", chainId)) as string;
   const txOption = await getTxOptions(chainId);
 
   // Deploy Rewards.sol
@@ -24,6 +28,22 @@ async function main() {
   const rewards: Contract = await Rewards_Factory.deploy(packAddress, txOption);
 
   console.log("Rewards.sol deployed at: ", rewards.address);
+
+  // Update contract addresses in `/utils`
+  const networkName: string = hre.network.name;
+  const prevNetworkAddresses = addresses[(networkName as keyof typeof addresses)]
+
+  const updatedAddresses = {
+    [networkName]: {
+      ...prevNetworkAddresses,
+      
+      rewards
+    },
+
+    ...addresses
+  }
+
+  fs.writeFileSync(path.join(__dirname, "../../utils/address.json"), JSON.stringify(updatedAddresses));
 }
 
 main()
