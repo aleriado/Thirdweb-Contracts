@@ -1,16 +1,16 @@
 import hre from "hardhat";
 import { chainlinkVars } from "../../utils/chainlink";
-import { addresses } from "../../utils/contracts";
+import addresses from "../../utils/address.json";
 
 const networkName: string = hre.network.name;
 
 // Get network dependent vars.
-const { controlCenter, pack, market, rewards } = addresses[networkName];
+const { protocolControl, pack, market, rewards } = addresses[networkName];
 const { vrfCoordinator, linkTokenAddress, keyHash, fees } = chainlinkVars[networkName];
 
 async function ProtocolControl() {
   await hre.run("verify:verify", {
-    address: controlCenter,
+    address: protocolControl,
     constructorArguments: [],
   });
 }
@@ -19,7 +19,7 @@ async function Pack() {
   await hre.run("verify:verify", {
     address: pack,
     constructorArguments: [
-      controlCenter, // Control center adddress
+      protocolControl, // Control center adddress
       "$PACK Protocol", // global URI
       vrfCoordinator,
       linkTokenAddress,
@@ -33,7 +33,7 @@ async function Market() {
   await hre.run("verify:verify", {
     address: market,
     constructorArguments: [
-      controlCenter, // Control center adddress
+      protocolControl, // Control center adddress
     ],
   });
 }
