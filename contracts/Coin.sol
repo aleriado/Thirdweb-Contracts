@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0
-pragma solidity >=0.8.0;
+pragma solidity ^0.8.0;
 
 // Token + Access Control
 import "@openzeppelin/contracts/token/ERC20/presets/ERC20PresetMinterPauser.sol";
@@ -21,8 +21,14 @@ contract Coin is ERC20PresetMinterPauser, ERC2771Context {
     modifier onlyProtocolAdmin() {
         require(
             controlCenter.hasRole(controlCenter.PROTOCOL_ADMIN(), _msgSender()),
-            "Pack: only a protocol admin can call this function."
+            "Coin: only a protocol admin can call this function."
         );
+        _;
+    }
+
+    /// @dev Checks whether the protocol is paused.
+    modifier onlyUnpausedProtocol() {
+        require(!controlCenter.systemPaused(), "Coin: The protocol is paused.");
         _;
     }
 
@@ -38,12 +44,6 @@ contract Coin is ERC20PresetMinterPauser, ERC2771Context {
 
         // Set contract URI
         _contractURI = _uri;
-    }
-
-    /// @dev Checks whether the protocol is paused.
-    modifier onlyUnpausedProtocol() {
-        require(!controlCenter.systemPaused(), "NFT: The protocol is paused.");
-        _;
     }
 
     /// @dev Mints `amount` of coins to `to`.
