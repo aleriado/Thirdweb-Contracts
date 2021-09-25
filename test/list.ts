@@ -1,160 +1,87 @@
+// Test imports
 import { ethers } from "hardhat";
-import { Signer, Contract, ContractFactory, BigNumber, BytesLike } from "ethers";
 import { expect } from "chai";
 
-import { chainlinkVars } from "../utils/chainlink";
-import { forkFrom } from "../utils/hardhatFork";
-import { setTimeout } from "timers";
+// Types
+import { Contract } from "ethers";
+import { SignerWithAddress } from "@nomiclabs/hardhat-ethers/signers";
 
-describe("List packs on sale using Market.sol", function () {
+// Test utils
+import { getContracts } from "../utils/tests/getContracts";
+const { signMetaTxRequest } = require("../utils/meta-tx/signer");
+
+describe("List token for sale", function () {
   // Signers
-  let protocolAdmin: Signer;
-  let creator: Signer;
-  let fan: Signer;
+  let creator: SignerWithAddress;
+  let relayer: SignerWithAddress;
 
   // Contracts
-  let controlCenter: Contract;
   let pack: Contract;
-  let rewards: Contract;
   let market: Contract;
+  let accessNft: Contract;
   let coin: Contract;
+  let forwarder: Contract;
 
   // Reward parameterrs
+  const packURI: string = "ipfs://QmeSjSinHpPnmXmspMjwiXyN6zS4E9zccariGR3jxcaWtq/1";
   const rewardURIs: string[] = [
     "ipfs://QmeSjSinHpPnmXmspMjwiXyN6zS4E9zccariGR3jxcaWtq/1",
     "ipfs://QmeSjSinHpPnmXmspMjwiXyN6zS4E9zccariGR3jxcaWtq/2",
     "ipfs://QmeSjSinHpPnmXmspMjwiXyN6zS4E9zccariGR3jxcaWtq/3",
   ];
-  const rewardSupplies: number[] = [5, 10, 20];
-
-  // Pack parameters
-  const packURI = "ipfs://QmeSjSinHpPnmXmspMjwiXyN6zS4E9zccariGR3jxcaWtq/1";
+  const accessURIs = rewardURIs;
+  const rewardSupplies: number[] = [5, 25, 60];
   const openStartAndEnd: number = 0;
+  const rewardsPerOpen: number = 1;
 
   // Expected results
-  const expectedPackId: number = 0;
-  const expectedPackSupply: number = rewardSupplies.reduce((a, b) => a + b);
+  let expectedPackId: number;
 
-  // List packs on sale: Market parameters
-  const expectedListingId: number = 0;
-  let currency: string = "";
-  const pricePerToken: BigNumber = ethers.utils.parseEther("1");
-  const saleWindowLimits: number = 0;
+  // Market params
+  const pricePerToken = ethers.utils.parseEther("1");
+  const amountToList = 5;
 
   beforeEach(async () => {
-    // Fork rinkeby
-    await forkFrom(9075707, "rinkeby");
+    // Get signers
+    const networkName: string = "mumbai";
+    const signers: SignerWithAddress[] = await ethers.getSigners();
+    [creator, relayer] = signers;
 
-    const signers: Signer[] = await ethers.getSigners();
-    [protocolAdmin, creator, fan] = signers;
+    // Get contracts
+    [pack, accessNft, forwarder, market, coin] = await getContracts(creator, networkName, [
+      "Pack",
+      "AccessNFT",
+      "Forwarder",
+      "Market",
+      "Coin"
+    ]);
 
-    // Deploy $PACK Protocol
-    const { vrfCoordinator, linkTokenAddress, keyHash, fees } = chainlinkVars.rinkeby;
+    // Get expected packId
+    expectedPackId = await pack.nextTokenId();
 
-    const ProtocolControl_Factory: ContractFactory = await ethers.getContractFactory("ProtocolControl");
-    controlCenter = await ProtocolControl_Factory.deploy();
-
-    const Pack_Factory: ContractFactory = await ethers.getContractFactory("Pack");
-    pack = await Pack_Factory.deploy(
-      controlCenter.address,
-      "$PACK Protocol",
-      vrfCoordinator,
-      linkTokenAddress,
-      keyHash,
-      fees,
-    );
-
-    const Market_Factory: ContractFactory = await ethers.getContractFactory("Market");
-    market = await Market_Factory.deploy(controlCenter.address);
-
-    await controlCenter.initializeProtocol(pack.address, market.address);
-
-    // Deploy Rewardds.sol and create rewards
-    const Rewards_factory: ContractFactory = await ethers.getContractFactory("Rewards");
-    rewards = await Rewards_factory.connect(creator).deploy(pack.address);
-
-    // Create pack with rewards.
-    await rewards
+    // Create access packs
+    await accessNft
       .connect(creator)
-      .createPackAtomic(rewardURIs, rewardSupplies, packURI, openStartAndEnd, openStartAndEnd);
+      .createAccessPack(
+        pack.address,
+        rewardURIs,
+        accessURIs,
+        rewardSupplies,
+        packURI,
+        openStartAndEnd,
+        openStartAndEnd,
+        rewardsPerOpen,
+      );
 
-    // deploy fake ERC20 for pricing packs
-    const Coin_Factory: ContractFactory = await ethers.getContractFactory("Coin");
-    coin = await Coin_Factory.connect(protocolAdmin).deploy();
-
-    await coin.connect(protocolAdmin).mint(await fan.getAddress(), ethers.utils.parseEther("35"));
-
-    currency = coin.address;
+    // Approve market to transfer tokens
+    await pack.connect(creator).setApprovalForAll(market.address, true);
   });
 
-  describe("Revert cases", function () {
-    it("Should revert is zero tokens are being listed", async () => {
-      await expect(
-        market
-          .connect(creator)
-          .list(pack.address, expectedPackId, currency, pricePerToken, 0, saleWindowLimits, saleWindowLimits),
-      ).to.be.revertedWith("Market: must list at least one token.");
-    });
-
-    it("Should revert if Matket is not approved to transfer tokens", async () => {
-      await expect(
-        market
-          .connect(creator)
-          .list(
-            pack.address,
-            expectedPackId,
-            currency,
-            pricePerToken,
-            expectedPackSupply,
-            saleWindowLimits,
-            saleWindowLimits,
-          ),
-      ).to.be.revertedWith("Market: must approve the market to transfer tokens being listed.");
-    });
-  });
-
-  describe("Events", function () {
-    it("Should emit NewListing with listing info", async () => {
-      // Approve market to transfer packs
-      await pack.connect(creator).setApprovalForAll(market.address, true);
-
-      const newListingPromise = new Promise((resolve, reject) => {
-        market.on("NewListing", async (_asset, _seller, _listingId, _listing) => {
-          expect(_asset).to.equal(pack.address);
-          expect(_seller).to.equal(await creator.getAddress());
-          expect(_listingId).to.equal(expectedListingId);
-
-          expect(_listing.tokenId).to.equal(expectedPackId);
-          expect(_listing.currency).to.equal(currency);
-          expect(_listing.pricePerToken).to.equal(pricePerToken);
-
-          resolve(null);
-        });
-
-        setTimeout(() => {
-          reject(new Error("Timeout: NewListing"));
-        }, 5000);
-      });
-
-      await market
-        .connect(creator)
-        .list(
-          pack.address,
-          expectedPackId,
-          currency,
-          pricePerToken,
-          expectedPackSupply,
-          saleWindowLimits,
-          saleWindowLimits,
-        );
-      await newListingPromise;
-    });
-  });
-
-  describe("Balances", function () {
-    it("Should lock all tokens being listed in the Market", async () => {
-      // Approve market to transfer packs
-      await pack.connect(creator).setApprovalForAll(market.address, true);
+  describe("Should create access packs", function () {
+    it("Regular transaction", async () => {
+      // Get pack balance before pack creation.
+      const packBalanceBefore = await pack.balanceOf(creator.address, expectedPackId);
+      expect(packBalanceBefore).to.equal(rewardSupplies.reduce((a, b) => a + b));
 
       // List on market
       await market
@@ -162,63 +89,44 @@ describe("List packs on sale using Market.sol", function () {
         .list(
           pack.address,
           expectedPackId,
-          currency,
+          coin.address,
           pricePerToken,
-          expectedPackSupply,
-          saleWindowLimits,
-          saleWindowLimits,
+          amountToList,
+          openStartAndEnd,
+          openStartAndEnd,
         );
 
-      expect(await pack.balanceOf(market.address, expectedPackId)).to.equal(expectedPackSupply);
-      expect(await pack.balanceOf(await creator.getAddress(), expectedPackId)).to.equal(0);
-    });
-  });
-
-  describe("Contract state changes", function () {
-    it("Should increment totalListings by one", async () => {
-      // Approve market to transfer packs
-      await pack.connect(creator).setApprovalForAll(market.address, true);
-
-      // List on market
-      await market
-        .connect(creator)
-        .list(
-          pack.address,
-          expectedPackId,
-          currency,
-          pricePerToken,
-          expectedPackSupply,
-          saleWindowLimits,
-          saleWindowLimits,
-        );
-
-      expect(await market.totalListings()).to.equal(1);
+      // Get pack balance after pack creation.
+      const packBalanceAfer = await pack.balanceOf(creator.address, expectedPackId);
+      expect(packBalanceAfer).to.equal(rewardSupplies.reduce((a, b) => a + b) - amountToList);
     });
 
-    it("Should update the listings with info about the new listing", async () => {
-      // Approve market to transfer packs
-      await pack.connect(creator).setApprovalForAll(market.address, true);
+    it("Meta-Tx", async () => {
+      // Get pack balance before pack creation.
+      const packBalanceBefore = await pack.balanceOf(creator.address, expectedPackId);
+      expect(packBalanceBefore).to.equal(rewardSupplies.reduce((a, b) => a + b));
 
-      // List on market
-      await market
-        .connect(creator)
-        .list(
-          pack.address,
-          expectedPackId,
-          currency,
-          pricePerToken,
-          expectedPackSupply,
-          saleWindowLimits,
-          saleWindowLimits,
-        );
+      // Meta tx setup
+      const from = creator.address;
+      const to = market.address;
 
-      const listing = await market.listings(expectedListingId);
+      const data = market.interface.encodeFunctionData("list", [
+        pack.address,
+        expectedPackId,
+        coin.address,
+        pricePerToken,
+        amountToList,
+        openStartAndEnd,
+        openStartAndEnd,
+      ]);
 
-      expect(listing.assetContract).to.equal(pack.address);
-      expect(listing.seller).to.equal(await creator.getAddress());
-      expect(listing.tokenId).to.equal(expectedPackId);
-      expect(listing.currency).to.equal(currency);
-      expect(listing.pricePerToken).to.equal(pricePerToken);
+      // Execute meta tx
+      const { request, signature } = await signMetaTxRequest(creator.provider, forwarder, { from, to, data });
+      await forwarder.connect(relayer).execute(request, signature);
+
+      // Get pack balance after pack creation.
+      const packBalanceAfer = await pack.balanceOf(creator.address, expectedPackId);
+      expect(packBalanceAfer).to.equal(rewardSupplies.reduce((a, b) => a + b) - amountToList);
     });
   });
 });
