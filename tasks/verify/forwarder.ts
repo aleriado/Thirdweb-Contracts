@@ -1,5 +1,5 @@
 import hre from "hardhat";
-import addresses from "../../utils/address.json";
+import addresses from "../../utils/addresses/accesspacks.json";
 
 const networkName: string = hre.network.name;
 
