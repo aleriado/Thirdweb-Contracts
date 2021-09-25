@@ -1,7 +1,7 @@
 import hre, { run, ethers } from "hardhat";
 import { Contract, ContractFactory } from "ethers";
 
-import addresses from "../../utils/address.json";
+import addresses from "../../utils/addresses/generalProtocol.json";
 import { txOptions } from "../../utils/txOptions";
 
 import * as fs from "fs";
