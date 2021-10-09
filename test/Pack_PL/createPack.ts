@@ -168,7 +168,7 @@ describe("Create a pack with rewards", function () {
   describe("Events", function () {
     it("Should emit PackCreated", async () => {
       const eventPromise = new Promise((resolve, reject) => {
-        pack.on("PackCreated", async (_packId, _rewardContract, _creator, _packState, _rewards) => {
+        pack.on("PackCreated", async (_packId, _rewardContract, _creator, _packTotalSupply, _packState, _rewards) => {
           expect(_packId).to.equal(packId);
           expect(_rewardContract).to.equal(accessNft.address);
           expect(_creator).to.equal(creator.address);
@@ -176,7 +176,7 @@ describe("Create a pack with rewards", function () {
           expect(_packState.uri).to.equal(packURI);
           expect(_packState.creator).to.equal(creator.address);
 
-          expect(await pack.totalSupply(packId)).to.equal(rewardSupplies.reduce((a, b) => a + b) / rewardsPerOpen);
+          expect(_packTotalSupply).to.equal(rewardSupplies.reduce((a, b) => a + b) / rewardsPerOpen);
 
           expect(_rewards.source).to.equal(accessNft.address);
           expect(_rewards.rewardsPerOpen).to.equal(rewardsPerOpen);
