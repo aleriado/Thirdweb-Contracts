@@ -25,8 +25,226 @@
     "inputs": [
       {
         "indexed": true,
+        "internalType": "uint256",
+        "name": "listingId",
+        "type": "uint256"
+      },
+      {
+        "indexed": true,
         "internalType": "address",
-        "name": "seller",
+        "name": "auctionCreator",
+        "type": "address"
+      },
+      {
+        "components": [
+          {
+            "internalType": "uint256",
+            "name": "listingId",
+            "type": "uint256"
+          },
+          {
+            "internalType": "address",
+            "name": "tokenOwner",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "assetContract",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "tokenId",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "startTime",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "endTime",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "quantity",
+            "type": "uint256"
+          },
+          {
+            "internalType": "address",
+            "name": "currency",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "reservePricePerToken",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "buyoutPricePerToken",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "tokensPerBuyer",
+            "type": "uint256"
+          },
+          {
+            "internalType": "enum IMarket.TokenType",
+            "name": "tokenType",
+            "type": "uint8"
+          },
+          {
+            "internalType": "enum IMarket.ListingType",
+            "name": "listingType",
+            "type": "uint8"
+          }
+        ],
+        "indexed": false,
+        "internalType": "struct IMarket.Listing",
+        "name": "listing",
+        "type": "tuple"
+      }
+    ],
+    "name": "AuctionCanceled",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "listingId",
+        "type": "uint256"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "auctionCreator",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "winningBidder",
+        "type": "address"
+      },
+      {
+        "components": [
+          {
+            "internalType": "uint256",
+            "name": "listingId",
+            "type": "uint256"
+          },
+          {
+            "internalType": "address",
+            "name": "offeror",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "quantityWanted",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "offerAmount",
+            "type": "uint256"
+          }
+        ],
+        "indexed": false,
+        "internalType": "struct IMarket.Offer",
+        "name": "winningBid",
+        "type": "tuple"
+      },
+      {
+        "components": [
+          {
+            "internalType": "uint256",
+            "name": "listingId",
+            "type": "uint256"
+          },
+          {
+            "internalType": "address",
+            "name": "tokenOwner",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "assetContract",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "tokenId",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "startTime",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "endTime",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "quantity",
+            "type": "uint256"
+          },
+          {
+            "internalType": "address",
+            "name": "currency",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "reservePricePerToken",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "buyoutPricePerToken",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "tokensPerBuyer",
+            "type": "uint256"
+          },
+          {
+            "internalType": "enum IMarket.TokenType",
+            "name": "tokenType",
+            "type": "uint8"
+          },
+          {
+            "internalType": "enum IMarket.ListingType",
+            "name": "listingType",
+            "type": "uint8"
+          }
+        ],
+        "indexed": false,
+        "internalType": "struct IMarket.Listing",
+        "name": "listing",
+        "type": "tuple"
+      }
+    ],
+    "name": "AuctionClosed",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "listingCreator",
         "type": "address"
       },
       {
@@ -44,7 +262,7 @@
           },
           {
             "internalType": "address",
-            "name": "seller",
+            "name": "tokenOwner",
             "type": "address"
           },
           {
@@ -59,6 +277,16 @@
           },
           {
             "internalType": "uint256",
+            "name": "startTime",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "endTime",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
             "name": "quantity",
             "type": "uint256"
           },
@@ -69,17 +297,12 @@
           },
           {
             "internalType": "uint256",
-            "name": "pricePerToken",
+            "name": "reservePricePerToken",
             "type": "uint256"
           },
           {
             "internalType": "uint256",
-            "name": "saleStart",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "saleEnd",
+            "name": "buyoutPricePerToken",
             "type": "uint256"
           },
           {
@@ -88,13 +311,18 @@
             "type": "uint256"
           },
           {
-            "internalType": "enum Market.TokenType",
+            "internalType": "enum IMarket.TokenType",
             "name": "tokenType",
+            "type": "uint8"
+          },
+          {
+            "internalType": "enum IMarket.ListingType",
+            "name": "listingType",
             "type": "uint8"
           }
         ],
         "indexed": false,
-        "internalType": "struct Market.Listing",
+        "internalType": "struct IMarket.Listing",
         "name": "listing",
         "type": "tuple"
       }
@@ -120,21 +348,15 @@
     "inputs": [
       {
         "indexed": true,
-        "internalType": "address",
-        "name": "assetContract",
-        "type": "address"
-      },
-      {
-        "indexed": true,
-        "internalType": "address",
-        "name": "seller",
-        "type": "address"
-      },
-      {
-        "indexed": true,
         "internalType": "uint256",
         "name": "listingId",
         "type": "uint256"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "bidder",
+        "type": "address"
       },
       {
         "components": [
@@ -145,7 +367,35 @@
           },
           {
             "internalType": "address",
-            "name": "seller",
+            "name": "offeror",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "quantityWanted",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "offerAmount",
+            "type": "uint256"
+          }
+        ],
+        "indexed": false,
+        "internalType": "struct IMarket.Offer",
+        "name": "bid",
+        "type": "tuple"
+      },
+      {
+        "components": [
+          {
+            "internalType": "uint256",
+            "name": "listingId",
+            "type": "uint256"
+          },
+          {
+            "internalType": "address",
+            "name": "tokenOwner",
             "type": "address"
           },
           {
@@ -160,6 +410,16 @@
           },
           {
             "internalType": "uint256",
+            "name": "startTime",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "endTime",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
             "name": "quantity",
             "type": "uint256"
           },
@@ -170,17 +430,12 @@
           },
           {
             "internalType": "uint256",
-            "name": "pricePerToken",
+            "name": "reservePricePerToken",
             "type": "uint256"
           },
           {
             "internalType": "uint256",
-            "name": "saleStart",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "saleEnd",
+            "name": "buyoutPricePerToken",
             "type": "uint256"
           },
           {
@@ -189,18 +444,23 @@
             "type": "uint256"
           },
           {
-            "internalType": "enum Market.TokenType",
+            "internalType": "enum IMarket.TokenType",
             "name": "tokenType",
+            "type": "uint8"
+          },
+          {
+            "internalType": "enum IMarket.ListingType",
+            "name": "listingType",
             "type": "uint8"
           }
         ],
         "indexed": false,
-        "internalType": "struct Market.Listing",
+        "internalType": "struct IMarket.Listing",
         "name": "listing",
         "type": "tuple"
       }
     ],
-    "name": "NewListing",
+    "name": "NewBid",
     "type": "event"
   },
   {
@@ -245,7 +505,7 @@
           },
           {
             "internalType": "address",
-            "name": "seller",
+            "name": "tokenOwner",
             "type": "address"
           },
           {
@@ -260,6 +520,16 @@
           },
           {
             "internalType": "uint256",
+            "name": "startTime",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "endTime",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
             "name": "quantity",
             "type": "uint256"
           },
@@ -270,17 +540,12 @@
           },
           {
             "internalType": "uint256",
-            "name": "pricePerToken",
+            "name": "reservePricePerToken",
             "type": "uint256"
           },
           {
             "internalType": "uint256",
-            "name": "saleStart",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "saleEnd",
+            "name": "buyoutPricePerToken",
             "type": "uint256"
           },
           {
@@ -289,18 +554,241 @@
             "type": "uint256"
           },
           {
-            "internalType": "enum Market.TokenType",
+            "internalType": "enum IMarket.TokenType",
             "name": "tokenType",
+            "type": "uint8"
+          },
+          {
+            "internalType": "enum IMarket.ListingType",
+            "name": "listingType",
             "type": "uint8"
           }
         ],
         "indexed": false,
-        "internalType": "struct Market.Listing",
+        "internalType": "struct IMarket.Listing",
         "name": "listing",
         "type": "tuple"
       }
     ],
-    "name": "NewSale",
+    "name": "NewDirectSale",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "assetContract",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "seller",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "listingId",
+        "type": "uint256"
+      },
+      {
+        "components": [
+          {
+            "internalType": "uint256",
+            "name": "listingId",
+            "type": "uint256"
+          },
+          {
+            "internalType": "address",
+            "name": "tokenOwner",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "assetContract",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "tokenId",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "startTime",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "endTime",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "quantity",
+            "type": "uint256"
+          },
+          {
+            "internalType": "address",
+            "name": "currency",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "reservePricePerToken",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "buyoutPricePerToken",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "tokensPerBuyer",
+            "type": "uint256"
+          },
+          {
+            "internalType": "enum IMarket.TokenType",
+            "name": "tokenType",
+            "type": "uint8"
+          },
+          {
+            "internalType": "enum IMarket.ListingType",
+            "name": "listingType",
+            "type": "uint8"
+          }
+        ],
+        "indexed": false,
+        "internalType": "struct IMarket.Listing",
+        "name": "listing",
+        "type": "tuple"
+      }
+    ],
+    "name": "NewListing",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "listingId",
+        "type": "uint256"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "offeror",
+        "type": "address"
+      },
+      {
+        "components": [
+          {
+            "internalType": "uint256",
+            "name": "listingId",
+            "type": "uint256"
+          },
+          {
+            "internalType": "address",
+            "name": "offeror",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "quantityWanted",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "offerAmount",
+            "type": "uint256"
+          }
+        ],
+        "indexed": false,
+        "internalType": "struct IMarket.Offer",
+        "name": "offer",
+        "type": "tuple"
+      },
+      {
+        "components": [
+          {
+            "internalType": "uint256",
+            "name": "listingId",
+            "type": "uint256"
+          },
+          {
+            "internalType": "address",
+            "name": "tokenOwner",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "assetContract",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "tokenId",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "startTime",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "endTime",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "quantity",
+            "type": "uint256"
+          },
+          {
+            "internalType": "address",
+            "name": "currency",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "reservePricePerToken",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "buyoutPricePerToken",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "tokensPerBuyer",
+            "type": "uint256"
+          },
+          {
+            "internalType": "enum IMarket.TokenType",
+            "name": "tokenType",
+            "type": "uint8"
+          },
+          {
+            "internalType": "enum IMarket.ListingType",
+            "name": "listingType",
+            "type": "uint8"
+          }
+        ],
+        "indexed": false,
+        "internalType": "struct IMarket.Listing",
+        "name": "listing",
+        "type": "tuple"
+      }
+    ],
+    "name": "NewOffer",
     "type": "event"
   },
   {
@@ -477,12 +965,30 @@
         "type": "uint256"
       },
       {
+        "internalType": "address",
+        "name": "offeror",
+        "type": "address"
+      }
+    ],
+    "name": "acceptOffer",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
         "internalType": "uint256",
-        "name": "_quantity",
+        "name": "_listingId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_bidAmount",
         "type": "uint256"
       }
     ],
-    "name": "addToListing",
+    "name": "bid",
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
@@ -520,11 +1026,37 @@
       },
       {
         "internalType": "uint256",
-        "name": "_quantity",
+        "name": "_quantityToBuy",
         "type": "uint256"
       }
     ],
     "name": "buy",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "_listingId",
+        "type": "uint256"
+      }
+    ],
+    "name": "cancelAuction",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "_listingId",
+        "type": "uint256"
+      }
+    ],
+    "name": "closeAuction",
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
@@ -543,21 +1075,9 @@
     "type": "function"
   },
   {
-    "inputs": [],
-    "name": "getAllListings",
-    "outputs": [
+    "inputs": [
       {
         "components": [
-          {
-            "internalType": "uint256",
-            "name": "listingId",
-            "type": "uint256"
-          },
-          {
-            "internalType": "address",
-            "name": "seller",
-            "type": "address"
-          },
           {
             "internalType": "address",
             "name": "assetContract",
@@ -570,27 +1090,32 @@
           },
           {
             "internalType": "uint256",
-            "name": "quantity",
+            "name": "secondsUntilStartTime",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "secondsUntilEndTime",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "quantityToList",
             "type": "uint256"
           },
           {
             "internalType": "address",
-            "name": "currency",
+            "name": "currencyToAccept",
             "type": "address"
           },
           {
             "internalType": "uint256",
-            "name": "pricePerToken",
+            "name": "reservePricePerToken",
             "type": "uint256"
           },
           {
             "internalType": "uint256",
-            "name": "saleStart",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "saleEnd",
+            "name": "buyoutPricePerToken",
             "type": "uint256"
           },
           {
@@ -599,17 +1124,80 @@
             "type": "uint256"
           },
           {
-            "internalType": "enum Market.TokenType",
-            "name": "tokenType",
+            "internalType": "enum IMarket.ListingType",
+            "name": "listingType",
             "type": "uint8"
           }
         ],
-        "internalType": "struct Market.Listing[]",
-        "name": "allListings",
-        "type": "tuple[]"
+        "internalType": "struct IMarket.ListingParameters",
+        "name": "_params",
+        "type": "tuple"
       }
     ],
-    "stateMutability": "view",
+    "name": "createListing",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "_listingId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_reservePricePerToken",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_buyoutPricePerToken",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_tokensPerBuyer",
+        "type": "uint256"
+      },
+      {
+        "internalType": "address",
+        "name": "_currencyToAccept",
+        "type": "address"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_secondsUntilStartTime",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_secondsUntilEndTime",
+        "type": "uint256"
+      }
+    ],
+    "name": "editListingParametrs",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "_listingId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_newQuantity",
+        "type": "uint256"
+      }
+    ],
+    "name": "editListingQuantity",
+    "outputs": [],
+    "stateMutability": "nonpayable",
     "type": "function"
   },
   {
@@ -631,7 +1219,7 @@
           },
           {
             "internalType": "address",
-            "name": "seller",
+            "name": "tokenOwner",
             "type": "address"
           },
           {
@@ -646,6 +1234,16 @@
           },
           {
             "internalType": "uint256",
+            "name": "startTime",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "endTime",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
             "name": "quantity",
             "type": "uint256"
           },
@@ -656,17 +1254,12 @@
           },
           {
             "internalType": "uint256",
-            "name": "pricePerToken",
+            "name": "reservePricePerToken",
             "type": "uint256"
           },
           {
             "internalType": "uint256",
-            "name": "saleStart",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "saleEnd",
+            "name": "buyoutPricePerToken",
             "type": "uint256"
           },
           {
@@ -675,247 +1268,19 @@
             "type": "uint256"
           },
           {
-            "internalType": "enum Market.TokenType",
+            "internalType": "enum IMarket.TokenType",
             "name": "tokenType",
+            "type": "uint8"
+          },
+          {
+            "internalType": "enum IMarket.ListingType",
+            "name": "listingType",
             "type": "uint8"
           }
         ],
-        "internalType": "struct Market.Listing",
+        "internalType": "struct IMarket.Listing",
         "name": "listing",
         "type": "tuple"
-      }
-    ],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "address",
-        "name": "_assetContract",
-        "type": "address"
-      },
-      {
-        "internalType": "uint256",
-        "name": "_tokenId",
-        "type": "uint256"
-      }
-    ],
-    "name": "getListingsByAsset",
-    "outputs": [
-      {
-        "components": [
-          {
-            "internalType": "uint256",
-            "name": "listingId",
-            "type": "uint256"
-          },
-          {
-            "internalType": "address",
-            "name": "seller",
-            "type": "address"
-          },
-          {
-            "internalType": "address",
-            "name": "assetContract",
-            "type": "address"
-          },
-          {
-            "internalType": "uint256",
-            "name": "tokenId",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "quantity",
-            "type": "uint256"
-          },
-          {
-            "internalType": "address",
-            "name": "currency",
-            "type": "address"
-          },
-          {
-            "internalType": "uint256",
-            "name": "pricePerToken",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "saleStart",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "saleEnd",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "tokensPerBuyer",
-            "type": "uint256"
-          },
-          {
-            "internalType": "enum Market.TokenType",
-            "name": "tokenType",
-            "type": "uint8"
-          }
-        ],
-        "internalType": "struct Market.Listing[]",
-        "name": "tokenListings",
-        "type": "tuple[]"
-      }
-    ],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "address",
-        "name": "_assetContract",
-        "type": "address"
-      }
-    ],
-    "name": "getListingsByAssetContract",
-    "outputs": [
-      {
-        "components": [
-          {
-            "internalType": "uint256",
-            "name": "listingId",
-            "type": "uint256"
-          },
-          {
-            "internalType": "address",
-            "name": "seller",
-            "type": "address"
-          },
-          {
-            "internalType": "address",
-            "name": "assetContract",
-            "type": "address"
-          },
-          {
-            "internalType": "uint256",
-            "name": "tokenId",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "quantity",
-            "type": "uint256"
-          },
-          {
-            "internalType": "address",
-            "name": "currency",
-            "type": "address"
-          },
-          {
-            "internalType": "uint256",
-            "name": "pricePerToken",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "saleStart",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "saleEnd",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "tokensPerBuyer",
-            "type": "uint256"
-          },
-          {
-            "internalType": "enum Market.TokenType",
-            "name": "tokenType",
-            "type": "uint8"
-          }
-        ],
-        "internalType": "struct Market.Listing[]",
-        "name": "tokenListings",
-        "type": "tuple[]"
-      }
-    ],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "address",
-        "name": "_seller",
-        "type": "address"
-      }
-    ],
-    "name": "getListingsBySeller",
-    "outputs": [
-      {
-        "components": [
-          {
-            "internalType": "uint256",
-            "name": "listingId",
-            "type": "uint256"
-          },
-          {
-            "internalType": "address",
-            "name": "seller",
-            "type": "address"
-          },
-          {
-            "internalType": "address",
-            "name": "assetContract",
-            "type": "address"
-          },
-          {
-            "internalType": "uint256",
-            "name": "tokenId",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "quantity",
-            "type": "uint256"
-          },
-          {
-            "internalType": "address",
-            "name": "currency",
-            "type": "address"
-          },
-          {
-            "internalType": "uint256",
-            "name": "pricePerToken",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "saleStart",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "saleEnd",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "tokensPerBuyer",
-            "type": "uint256"
-          },
-          {
-            "internalType": "enum Market.TokenType",
-            "name": "tokenType",
-            "type": "uint8"
-          }
-        ],
-        "internalType": "struct Market.Listing[]",
-        "name": "sellerListings",
-        "type": "tuple[]"
       }
     ],
     "stateMutability": "view",
@@ -1047,54 +1412,6 @@
   {
     "inputs": [
       {
-        "internalType": "address",
-        "name": "_assetContract",
-        "type": "address"
-      },
-      {
-        "internalType": "uint256",
-        "name": "_tokenId",
-        "type": "uint256"
-      },
-      {
-        "internalType": "address",
-        "name": "_currency",
-        "type": "address"
-      },
-      {
-        "internalType": "uint256",
-        "name": "_pricePerToken",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint256",
-        "name": "_quantity",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint256",
-        "name": "_tokensPerBuyer",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint256",
-        "name": "_secondsUntilStart",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint256",
-        "name": "_secondsUntilEnd",
-        "type": "uint256"
-      }
-    ],
-    "name": "list",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
         "internalType": "uint256",
         "name": "",
         "type": "uint256"
@@ -1109,7 +1426,7 @@
       },
       {
         "internalType": "address",
-        "name": "seller",
+        "name": "tokenOwner",
         "type": "address"
       },
       {
@@ -1124,6 +1441,16 @@
       },
       {
         "internalType": "uint256",
+        "name": "startTime",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "endTime",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
         "name": "quantity",
         "type": "uint256"
       },
@@ -1134,17 +1461,12 @@
       },
       {
         "internalType": "uint256",
-        "name": "pricePerToken",
+        "name": "reservePricePerToken",
         "type": "uint256"
       },
       {
         "internalType": "uint256",
-        "name": "saleStart",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint256",
-        "name": "saleEnd",
+        "name": "buyoutPricePerToken",
         "type": "uint256"
       },
       {
@@ -1153,8 +1475,13 @@
         "type": "uint256"
       },
       {
-        "internalType": "enum Market.TokenType",
+        "internalType": "enum IMarket.TokenType",
         "name": "tokenType",
+        "type": "uint8"
+      },
+      {
+        "internalType": "enum IMarket.ListingType",
+        "name": "listingType",
         "type": "uint8"
       }
     ],
@@ -1191,6 +1518,68 @@
       }
     ],
     "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "_listingId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_quantityWanted",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_totalOfferAmount",
+        "type": "uint256"
+      }
+    ],
+    "name": "offer",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      },
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "name": "offers",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "listingId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "address",
+        "name": "offeror",
+        "type": "address"
+      },
+      {
+        "internalType": "uint256",
+        "name": "quantityWanted",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "offerAmount",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
     "type": "function"
   },
   {
@@ -1371,7 +1760,7 @@
     "inputs": [
       {
         "internalType": "string",
-        "name": "_URI",
+        "name": "_uri",
         "type": "string"
       }
     ],
@@ -1389,6 +1778,19 @@
       }
     ],
     "name": "setMarketFeeBps",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bool",
+        "name": "_toPause",
+        "type": "bool"
+      }
+    ],
+    "name": "setPaused",
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
@@ -1427,6 +1829,19 @@
   },
   {
     "inputs": [],
+    "name": "timeBuffer",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
     "name": "totalListings",
     "outputs": [
       {
@@ -1442,56 +1857,34 @@
     "inputs": [
       {
         "internalType": "uint256",
-        "name": "_listingId",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint256",
-        "name": "_quantity",
+        "name": "",
         "type": "uint256"
       }
     ],
-    "name": "unlist",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
+    "name": "winningBid",
+    "outputs": [
       {
         "internalType": "uint256",
-        "name": "_listingId",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint256",
-        "name": "_pricePerToken",
+        "name": "listingId",
         "type": "uint256"
       },
       {
         "internalType": "address",
-        "name": "_currency",
+        "name": "offeror",
         "type": "address"
       },
       {
         "internalType": "uint256",
-        "name": "_tokensPerBuyer",
+        "name": "quantityWanted",
         "type": "uint256"
       },
       {
         "internalType": "uint256",
-        "name": "_secondsUntilStart",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint256",
-        "name": "_secondsUntilEnd",
+        "name": "offerAmount",
         "type": "uint256"
       }
     ],
-    "name": "updateListingParams",
-    "outputs": [],
-    "stateMutability": "nonpayable",
+    "stateMutability": "view",
     "type": "function"
   }
 ]
