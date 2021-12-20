@@ -140,7 +140,7 @@ contract LazyMintERC1155 is
     }
 
     /// @dev Returns the URI for a given tokenId.
-    function tokenURI(uint256 _tokenId) public view returns (string memory _tokenURI) {        
+    function tokenURI(uint256 _tokenId) public view returns (string memory _tokenURI) {
         return uri(_tokenId);
     }
 
@@ -204,6 +204,7 @@ contract LazyMintERC1155 is
 
         emit NewClaimConditions(_tokenId, _conditions);
     }
+
 
     /// @dev Lets a module admin set mint conditions.
     function setClaimConditions(uint256 _tokenId, ClaimCondition[] calldata _conditions) external onlyModuleAdmin {
@@ -344,6 +345,7 @@ contract LazyMintERC1155 is
     function resetTimestampRestriction(uint256 _tokenId, uint256 _factor) internal {
         claimConditions[_tokenId].timstampLimitIndex += _factor;
     }
+
 
     /// @dev Checks whether a request to claim tokens obeys the active mint condition.
     function verifyClaimIsValid(
