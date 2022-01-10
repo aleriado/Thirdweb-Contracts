@@ -14,7 +14,7 @@ import { getContracts, Contracts } from "../../../utils/tests/getContracts";
 
 use(solidity);
 
-describe("Initial state of LazyMintERC721 on deployment", function () {
+describe("Initial state of SignatureMint721 on deployment", function () {
   // Signers
   let protocolProvider: SignerWithAddress;
   let protocolAdmin: SignerWithAddress;
