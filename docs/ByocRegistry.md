@@ -67,59 +67,6 @@ function contractId(address, string) external view returns (uint256)
 |---|---|---|
 | _0 | uint256 | undefined
 
-### deployInstance
-
-```solidity
-function deployInstance(address _publisher, uint256 _contractId, bytes _contractBytecode, bytes _constructorArgs, bytes32 _salt, uint256 _value) external nonpayable returns (address deployedAddress)
-```
-
-Deploys an instance of a published contract directly.
-
-
-
-#### Parameters
-
-| Name | Type | Description |
-|---|---|---|
-| _publisher | address | undefined
-| _contractId | uint256 | undefined
-| _contractBytecode | bytes | undefined
-| _constructorArgs | bytes | undefined
-| _salt | bytes32 | undefined
-| _value | uint256 | undefined
-
-#### Returns
-
-| Name | Type | Description |
-|---|---|---|
-| deployedAddress | address | undefined
-
-### deployInstanceProxy
-
-```solidity
-function deployInstanceProxy(address _publisher, uint256 _contractId, bytes _initializeData, bytes32 _salt, uint256 _value) external nonpayable returns (address deployedAddress)
-```
-
-Deploys a clone pointing to an implementation of a published contract.
-
-
-
-#### Parameters
-
-| Name | Type | Description |
-|---|---|---|
-| _publisher | address | undefined
-| _contractId | uint256 | undefined
-| _initializeData | bytes | undefined
-| _salt | bytes32 | undefined
-| _value | uint256 | undefined
-
-#### Returns
-
-| Name | Type | Description |
-|---|---|---|
-| deployedAddress | address | undefined
-
 ### getAllPublishedContracts
 
 ```solidity
@@ -164,6 +111,29 @@ Returns a given contract published by a publisher.
 | Name | Type | Description |
 |---|---|---|
 | _0 | IByocRegistry.CustomContract | undefined
+
+### getPublishedContractGroup
+
+```solidity
+function getPublishedContractGroup(address _publisher, bytes32 _groupId) external view returns (struct IByocRegistry.CustomContract[] published)
+```
+
+Returns a group of contracts published by a publisher.
+
+
+
+#### Parameters
+
+| Name | Type | Description |
+|---|---|---|
+| _publisher | address | undefined
+| _groupId | bytes32 | undefined
+
+#### Returns
+
+| Name | Type | Description |
+|---|---|---|
+| published | IByocRegistry.CustomContract[] | undefined
 
 ### getRoleAdmin
 
@@ -337,7 +307,7 @@ function isTrustedForwarder(address forwarder) external view returns (bool)
 ### publishContract
 
 ```solidity
-function publishContract(address _publisher, string _publishMetadataUri, bytes32 _bytecodeHash, address _implementation) external nonpayable returns (uint256 contractIdOfPublished)
+function publishContract(address _publisher, string _publishMetadataUri, bytes32 _bytecodeHash, address _implementation, bytes32 _groupId) external nonpayable returns (uint256 contractIdOfPublished)
 ```
 
 Let&#39;s an account publish a contract. The account must be approved by the publisher, or be the publisher.
@@ -352,6 +322,7 @@ Let&#39;s an account publish a contract. The account must be approved by the pub
 | _publishMetadataUri | string | undefined
 | _bytecodeHash | bytes32 | undefined
 | _implementation | address | undefined
+| _groupId | bytes32 | undefined
 
 #### Returns
 
@@ -469,25 +440,6 @@ event Approved(address indexed publisher, address indexed operator, bool isAppro
 | publisher `indexed` | address | undefined |
 | operator `indexed` | address | undefined |
 | isApproved  | bool | undefined |
-
-### ContractDeployed
-
-```solidity
-event ContractDeployed(address indexed deployer, address indexed publisher, uint256 indexed contractId, address deployedContract)
-```
-
-
-
-
-
-#### Parameters
-
-| Name | Type | Description |
-|---|---|---|
-| deployer `indexed` | address | undefined |
-| publisher `indexed` | address | undefined |
-| contractId `indexed` | uint256 | undefined |
-| deployedContract  | address | undefined |
 
 ### ContractPublished
 
