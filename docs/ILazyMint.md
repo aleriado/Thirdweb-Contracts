@@ -13,7 +13,7 @@
 ### lazyMint
 
 ```solidity
-function lazyMint(uint256 _amount, string _baseURIForTokens) external nonpayable
+function lazyMint(uint256 amount, string baseURIForTokens, bytes data) external nonpayable
 ```
 
 
@@ -24,8 +24,9 @@ function lazyMint(uint256 _amount, string _baseURIForTokens) external nonpayable
 
 | Name | Type | Description |
 |---|---|---|
-| _amount | uint256 | undefined
-| _baseURIForTokens | string | undefined
+| amount | uint256 | undefined
+| baseURIForTokens | string | undefined
+| data | bytes | undefined
 
 
 

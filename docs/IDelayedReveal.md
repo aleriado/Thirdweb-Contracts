@@ -36,7 +36,7 @@ function encryptDecrypt(bytes data, bytes key) external pure returns (bytes resu
 ### reveal
 
 ```solidity
-function reveal(uint256 index, bytes _key) external nonpayable returns (string revealedURI)
+function reveal(uint256 identifier, bytes key) external nonpayable returns (string revealedURI)
 ```
 
 
@@ -47,8 +47,8 @@ function reveal(uint256 index, bytes _key) external nonpayable returns (string r
 
 | Name | Type | Description |
 |---|---|---|
-| index | uint256 | undefined
-| _key | bytes | undefined
+| identifier | uint256 | undefined
+| key | bytes | undefined
 
 #### Returns
 
