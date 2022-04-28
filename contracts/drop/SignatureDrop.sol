@@ -31,7 +31,7 @@ import "@openzeppelin/contracts-upgradeable/interfaces/IERC2981Upgradeable.sol";
 import "../lib/CurrencyTransferLib.sol";
 import "../lib/FeeType.sol";
 
-contract SignatureDrop is
+contract SignatureDropEnumerable is
     Initializable,
     IThirdwebContract,
     IThirdwebOwnable,
