@@ -333,7 +333,7 @@ event Transfer(address indexed from, address indexed to, uint256 indexed tokenId
 error ApprovalCallerNotOwnerNorApproved()
 ```
 
-
+The caller must own the token or be an approved operator.
 
 
 
@@ -344,7 +344,7 @@ error ApprovalCallerNotOwnerNorApproved()
 error ApprovalQueryForNonexistentToken()
 ```
 
-
+The token does not exist.
 
 
 
@@ -355,7 +355,7 @@ error ApprovalQueryForNonexistentToken()
 error ApprovalToCurrentOwner()
 ```
 
-
+The caller cannot approve to the current owner.
 
 
 
@@ -366,7 +366,7 @@ error ApprovalToCurrentOwner()
 error ApproveToCaller()
 ```
 
-
+The caller cannot approve to their own address.
 
 
 
@@ -377,7 +377,29 @@ error ApproveToCaller()
 error BalanceQueryForZeroAddress()
 ```
 
+Cannot query the balance for the zero address.
 
+
+
+
+### MintToZeroAddress
+
+```solidity
+error MintToZeroAddress()
+```
+
+Cannot mint to the zero address.
+
+
+
+
+### MintZeroQuantity
+
+```solidity
+error MintZeroQuantity()
+```
+
+The quantity of tokens minted must be more than zero.
 
 
 
@@ -388,7 +410,7 @@ error BalanceQueryForZeroAddress()
 error OwnerQueryForNonexistentToken()
 ```
 
-
+The token does not exist.
 
 
 
@@ -399,7 +421,7 @@ error OwnerQueryForNonexistentToken()
 error TransferCallerNotOwnerNorApproved()
 ```
 
-
+The caller must own the token or be an approved operator.
 
 
 
@@ -410,7 +432,7 @@ error TransferCallerNotOwnerNorApproved()
 error TransferFromIncorrectOwner()
 ```
 
-
+The token must be owned by `from`.
 
 
 
@@ -421,7 +443,7 @@ error TransferFromIncorrectOwner()
 error TransferToNonERC721ReceiverImplementer()
 ```
 
-
+Cannot safely transfer to a contract that does not implement the ERC721Receiver interface.
 
 
 
@@ -432,7 +454,7 @@ error TransferToNonERC721ReceiverImplementer()
 error TransferToZeroAddress()
 ```
 
-
+Cannot transfer to the zero address.
 
 
 
@@ -443,7 +465,7 @@ error TransferToZeroAddress()
 error URIQueryForNonexistentToken()
 ```
 
-
+The token does not exist.
 
 
 
