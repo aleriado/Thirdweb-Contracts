@@ -3,10 +3,9 @@ pragma solidity ^0.8.0;
 
 import "./interface/IDropSinglePhase.sol";
 import "../lib/MerkleProof.sol";
-import "./ExecutionContext.sol";
 import "@openzeppelin/contracts-upgradeable/utils/structs/BitMapsUpgradeable.sol";
 
-abstract contract DropSinglePhase is IDropSinglePhase, ExecutionContext {
+abstract contract DropSinglePhase is IDropSinglePhase {
     using BitMapsUpgradeable for BitMapsUpgradeable.BitMap;
 
     /*///////////////////////////////////////////////////////////////
@@ -61,7 +60,7 @@ abstract contract DropSinglePhase is IDropSinglePhase, ExecutionContext {
 
         // Verify inclusion in allowlist.
         (bool validMerkleProof, uint256 merkleProofIndex) = verifyClaimMerkleProof(
-            _msgSender(),
+            msg.sender,
             _quantity,
             _allowlistProof
         );
@@ -69,7 +68,7 @@ abstract contract DropSinglePhase is IDropSinglePhase, ExecutionContext {
         // Verify claim validity. If not valid, revert.
         bool toVerifyMaxQuantityPerTransaction = _allowlistProof.maxQuantityInAllowlist == 0;
 
-        verifyClaim(_msgSender(), _quantity, _currency, _pricePerToken, toVerifyMaxQuantityPerTransaction);
+        verifyClaim(msg.sender, _quantity, _currency, _pricePerToken, toVerifyMaxQuantityPerTransaction);
 
         if (validMerkleProof && _allowlistProof.maxQuantityInAllowlist > 0) {
             /**
@@ -81,7 +80,7 @@ abstract contract DropSinglePhase is IDropSinglePhase, ExecutionContext {
 
         // Update contract state.
         claimCondition.supplyClaimed += _quantity;
-        lastClaimTimestamp[activeConditionId][_msgSender()] = block.timestamp;
+        lastClaimTimestamp[activeConditionId][msg.sender] = block.timestamp;
 
         // If there's a price, collect price.
         collectPriceOnClaim(_quantity, _currency, _pricePerToken);
@@ -89,7 +88,7 @@ abstract contract DropSinglePhase is IDropSinglePhase, ExecutionContext {
         // Mint the relevant NFTs to claimer.
         uint256 startTokenId = transferTokensOnClaim(_receiver, _quantity);
 
-        emit TokensClaimed(claimCondition, _msgSender(), _receiver, _quantity, startTokenId);
+        emit TokensClaimed(claimCondition, msg.sender, _receiver, _quantity, startTokenId);
 
         _afterClaim(_receiver, _quantity, _currency, _pricePerToken, _allowlistProof, _data);
     }
