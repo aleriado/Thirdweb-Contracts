@@ -295,6 +295,28 @@ function getBatchIdAtIndex(uint256 _index) external view returns (uint256)
 |---|---|---|
 | _0 | uint256 | undefined
 
+### getClaimConditionById
+
+```solidity
+function getClaimConditionById(uint256 _conditionId) external view returns (struct IClaimCondition.ClaimCondition condition)
+```
+
+
+
+*Returns the claim condition at the given uid.*
+
+#### Parameters
+
+| Name | Type | Description |
+|---|---|---|
+| _conditionId | uint256 | undefined
+
+#### Returns
+
+| Name | Type | Description |
+|---|---|---|
+| condition | IClaimCondition.ClaimCondition | undefined
+
 ### getClaimTimestamp
 
 ```solidity
@@ -511,7 +533,7 @@ function hasRole(bytes32 role, address account) external view returns (bool)
 ### initialize
 
 ```solidity
-function initialize(address _defaultAdmin, string _name, string _symbol, string _contractURI, address[] _trustedForwarders, address _saleRecipient, address _royaltyRecipient, uint128 _royaltyBps, uint128 _platformFeeBps, address _platformFeeRecipient) external nonpayable
+function initialize(address _defaultAdmin, string _name, string _symbol, string _contractURI, address[] _trustedForwarders, address _saleRecipient, address _royaltyRecipient, uint128 _royaltyBps, uint128 _platformFeeBps, address _platformFeeRecipient, address _signatureMintLogic) external nonpayable
 ```
 
 
@@ -532,6 +554,7 @@ function initialize(address _defaultAdmin, string _name, string _symbol, string 
 | _royaltyBps | uint128 | undefined
 | _platformFeeBps | uint128 | undefined
 | _platformFeeRecipient | address | undefined
+| _signatureMintLogic | address | undefined
 
 ### isApprovedForAll
 
@@ -603,7 +626,7 @@ function isTrustedForwarder(address forwarder) external view returns (bool)
 ### lazyMint
 
 ```solidity
-function lazyMint(uint256 _amount, string _baseURIForTokens, bytes _encryptedBaseURI) external nonpayable
+function lazyMint(uint256 _amount, string _baseURIForTokens, bytes _encryptedBaseURI) external nonpayable returns (uint256 batchId)
 ```
 
 
@@ -617,6 +640,12 @@ function lazyMint(uint256 _amount, string _baseURIForTokens, bytes _encryptedBas
 | _amount | uint256 | undefined
 | _baseURIForTokens | string | undefined
 | _encryptedBaseURI | bytes | undefined
+
+#### Returns
+
+| Name | Type | Description |
+|---|---|---|
+| batchId | uint256 | undefined
 
 ### mintWithSignature
 
@@ -982,6 +1011,23 @@ function setRoyaltyInfoForToken(uint256 _tokenId, address _recipient, uint256 _b
 | _recipient | address | undefined
 | _bps | uint256 | undefined
 
+### sigMint
+
+```solidity
+function sigMint() external view returns (address)
+```
+
+
+
+*The address of the contract with signature minting logic.*
+
+
+#### Returns
+
+| Name | Type | Description |
+|---|---|---|
+| _0 | address | undefined
+
 ### supportsInterface
 
 ```solidity
@@ -1077,30 +1123,6 @@ function transferFrom(address from, address to, uint256 tokenId) external nonpay
 | from | address | undefined
 | to | address | undefined
 | tokenId | uint256 | undefined
-
-### verify
-
-```solidity
-function verify(ISignatureMintERC721.MintRequest _req, bytes _signature) external view returns (bool success, address signer)
-```
-
-
-
-*Verifies that a mint request is signed by an account holding MINTER_ROLE (at the time of the function call).*
-
-#### Parameters
-
-| Name | Type | Description |
-|---|---|---|
-| _req | ISignatureMintERC721.MintRequest | undefined
-| _signature | bytes | undefined
-
-#### Returns
-
-| Name | Type | Description |
-|---|---|---|
-| success | bool | undefined
-| signer | address | undefined
 
 ### verifyClaim
 
@@ -1416,45 +1438,6 @@ event TokensLazyMinted(uint256 startTokenId, uint256 endTokenId, string baseURI,
 | endTokenId  | uint256 | undefined |
 | baseURI  | string | undefined |
 | encryptedBaseURI  | bytes | undefined |
-
-### TokensMinted
-
-```solidity
-event TokensMinted(address indexed minter, address receiver, uint256 indexed startTokenId, uint256 amountMinted, uint256 pricePerToken, address indexed currency)
-```
-
-
-
-
-
-#### Parameters
-
-| Name | Type | Description |
-|---|---|---|
-| minter `indexed` | address | undefined |
-| receiver  | address | undefined |
-| startTokenId `indexed` | uint256 | undefined |
-| amountMinted  | uint256 | undefined |
-| pricePerToken  | uint256 | undefined |
-| currency `indexed` | address | undefined |
-
-### TokensMintedWithSignature
-
-```solidity
-event TokensMintedWithSignature(address indexed signer, address indexed mintedTo, ISignatureMintERC721.MintRequest mintRequest)
-```
-
-
-
-
-
-#### Parameters
-
-| Name | Type | Description |
-|---|---|---|
-| signer `indexed` | address | undefined |
-| mintedTo `indexed` | address | undefined |
-| mintRequest  | ISignatureMintERC721.MintRequest | undefined |
 
 ### Transfer
 
