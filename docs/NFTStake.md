@@ -159,7 +159,7 @@ Returns total number of accounts that have a role.
 ### getStakeInfo
 
 ```solidity
-function getStakeInfo(address _staker) external view returns (uint256 _tokensStaked, uint256 _rewards)
+function getStakeInfo(address _staker) external view returns (uint256[] _tokensStaked, uint256 _rewards)
 ```
 
 View amount staked and total rewards for a user.
@@ -176,8 +176,8 @@ View amount staked and total rewards for a user.
 
 | Name | Type | Description |
 |---|---|---|
-| _tokensStaked | uint256 | undefined |
-| _rewards | uint256 | undefined |
+| _tokensStaked | uint256[] |   List of token-ids staked by staker. |
+| _rewards | uint256 |        Available reward amount. |
 
 ### grantRole
 
@@ -242,6 +242,28 @@ Checks whether an account has a particular role;                  role restricti
 |---|---|---|
 | _0 | bool | undefined |
 
+### indexedTokens
+
+```solidity
+function indexedTokens(uint256) external view returns (uint256)
+```
+
+
+
+
+
+#### Parameters
+
+| Name | Type | Description |
+|---|---|---|
+| _0 | uint256 | undefined |
+
+#### Returns
+
+| Name | Type | Description |
+|---|---|---|
+| _0 | uint256 | undefined |
+
 ### initialize
 
 ```solidity
@@ -263,6 +285,28 @@ function initialize(address _defaultAdmin, string _contractURI, address[] _trust
 | _nftCollection | address | undefined |
 | _timeUnit | uint256 | undefined |
 | _rewardsPerUnitTime | uint256 | undefined |
+
+### isIndexed
+
+```solidity
+function isIndexed(uint256) external view returns (bool)
+```
+
+
+
+
+
+#### Parameters
+
+| Name | Type | Description |
+|---|---|---|
+| _0 | uint256 | undefined |
+
+#### Returns
+
+| Name | Type | Description |
+|---|---|---|
+| _0 | bool | undefined |
 
 ### isTrustedForwarder
 
