@@ -4,13 +4,13 @@ pragma solidity ^0.8.11;
 import "@openzeppelin/contracts-upgradeable/security/ReentrancyGuardUpgradeable.sol";
 import "@openzeppelin/contracts/token/ERC721/IERC721.sol";
 
-import "./interface/IStaking.sol";
+import "./interface/IStaking721.sol";
 
 /**
  *      note: This is a Beta release.
  */
 
-abstract contract Staking721Upgradeable is ReentrancyGuardUpgradeable, IStaking {
+abstract contract Staking721Upgradeable is ReentrancyGuardUpgradeable, IStaking721 {
     /*///////////////////////////////////////////////////////////////
                             State variables / Mappings
     //////////////////////////////////////////////////////////////*/
