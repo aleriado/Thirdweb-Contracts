@@ -649,6 +649,22 @@ Withdraw staked tokens.
 |---|---|---|
 | _tokenIds | uint256[] | List of tokens to withdraw. |
 
+### withdrawRewardTokens
+
+```solidity
+function withdrawRewardTokens(uint256 _amount) external nonpayable
+```
+
+
+
+*Admin can withdraw excess reward tokens.*
+
+#### Parameters
+
+| Name | Type | Description |
+|---|---|---|
+| _amount | uint256 | undefined |
+
 
 
 ## Events
