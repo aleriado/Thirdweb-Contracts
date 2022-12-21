@@ -29,7 +29,7 @@ contract NFTStakeTest is BaseTest {
         erc721.mint(stakerTwo, 5); // mint token id 5 to 9
         erc20.mint(deployer, 1000 ether); // mint reward tokens to contract admin
 
-        stakeContract = NFTStake(getContract("NFTStake"));
+        stakeContract = NFTStake(payable(getContract("NFTStake")));
 
         // set approvals
         vm.prank(stakerOne);
@@ -38,8 +38,12 @@ contract NFTStakeTest is BaseTest {
         vm.prank(stakerTwo);
         erc721.setApprovalForAll(address(stakeContract), true);
 
-        vm.prank(deployer);
-        erc20.transfer(address(stakeContract), 100 ether);
+        vm.startPrank(deployer);
+        erc20.approve(address(stakeContract), type(uint256).max);
+        stakeContract.depositRewardTokens(100 ether);
+        // erc20.transfer(address(stakeContract), 100 ether);
+        vm.stopPrank();
+        assertEq(stakeContract.getRewardTokenBalance(), 100 ether);
     }
 
     /*///////////////////////////////////////////////////////////////
@@ -172,13 +176,20 @@ contract NFTStakeTest is BaseTest {
         vm.roll(100);
         vm.warp(1000);
 
+        uint256 rewardBalanceBefore = stakeContract.getRewardTokenBalance();
         vm.prank(stakerOne);
         stakeContract.claimRewards();
+        uint256 rewardBalanceAfter = stakeContract.getRewardTokenBalance();
 
         // check reward balances
         assertEq(
             erc20.balanceOf(stakerOne),
             ((((block.timestamp - timeOfLastUpdate_one) * _tokenIdsOne.length) * rewardsPerUnitTime) / timeUnit)
+        );
+        assertEq(
+            rewardBalanceAfter,
+            rewardBalanceBefore -
+                ((((block.timestamp - timeOfLastUpdate_one) * _tokenIdsOne.length) * rewardsPerUnitTime) / timeUnit)
         );
 
         // check available rewards after claiming

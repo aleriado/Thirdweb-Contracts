@@ -32,7 +32,7 @@ contract TokenStakeTest is BaseTest {
 
         erc20.mint(deployer, 1000 ether); // mint reward tokens to contract admin
 
-        stakeContract = TokenStake(getContract("TokenStake"));
+        stakeContract = TokenStake(payable(getContract("TokenStake")));
 
         // set approvals
         vm.prank(stakerOne);
@@ -41,8 +41,12 @@ contract TokenStakeTest is BaseTest {
         vm.prank(stakerTwo);
         erc20Aux.approve(address(stakeContract), type(uint256).max);
 
-        vm.prank(deployer);
-        erc20.transfer(address(stakeContract), 100 ether);
+        vm.startPrank(deployer);
+        erc20.approve(address(stakeContract), type(uint256).max);
+        stakeContract.depositRewardTokens(100 ether);
+        // erc20.transfer(address(stakeContract), 100 ether);
+        vm.stopPrank();
+        assertEq(stakeContract.getRewardTokenBalance(), 100 ether);
     }
 
     /*///////////////////////////////////////////////////////////////
@@ -148,14 +152,22 @@ contract TokenStakeTest is BaseTest {
         vm.roll(100);
         vm.warp(1000);
 
+        uint256 rewardBalanceBefore = stakeContract.getRewardTokenBalance();
         vm.prank(stakerOne);
         stakeContract.claimRewards();
+        uint256 rewardBalanceAfter = stakeContract.getRewardTokenBalance();
 
         // check reward balances
         assertEq(
             erc20.balanceOf(stakerOne),
             (((((block.timestamp - timeOfLastUpdate_one) * 400) * rewardRatioNumerator) / timeUnit) /
                 rewardRatioDenominator)
+        );
+        assertEq(
+            rewardBalanceAfter,
+            rewardBalanceBefore -
+                (((((block.timestamp - timeOfLastUpdate_one) * 400) * rewardRatioNumerator) / timeUnit) /
+                    rewardRatioDenominator)
         );
 
         // check available rewards after claiming
@@ -175,14 +187,22 @@ contract TokenStakeTest is BaseTest {
         vm.roll(200);
         vm.warp(2000);
 
+        rewardBalanceBefore = stakeContract.getRewardTokenBalance();
         vm.prank(stakerTwo);
         stakeContract.claimRewards();
+        rewardBalanceAfter = stakeContract.getRewardTokenBalance();
 
         // check reward balances
         assertEq(
             erc20.balanceOf(stakerTwo),
             (((((block.timestamp - timeOfLastUpdate_two) * 200) * rewardRatioNumerator) / timeUnit) /
                 rewardRatioDenominator)
+        );
+        assertEq(
+            rewardBalanceAfter,
+            rewardBalanceBefore -
+                (((((block.timestamp - timeOfLastUpdate_two) * 200) * rewardRatioNumerator) / timeUnit) /
+                    rewardRatioDenominator)
         );
 
         // check available rewards after claiming -- stakerTwo
@@ -549,7 +569,7 @@ contract Macro_TokenStake_Rewards6_Staking18_Test is BaseTest {
             )
         );
 
-        stakeContract_reward6_staking18 = TokenStake(getContract("TokenStake"));
+        stakeContract_reward6_staking18 = TokenStake(payable(getContract("TokenStake")));
 
         stakerOne = address(0x345);
 
@@ -564,8 +584,11 @@ contract Macro_TokenStake_Rewards6_Staking18_Test is BaseTest {
         erc20_staking18.approve(address(stakeContract_reward6_staking18), type(uint256).max);
 
         // transfer 100 reward tokens
-        vm.prank(deployer);
-        erc20_reward6.transfer(address(stakeContract_reward6_staking18), 100e6);
+        vm.startPrank(deployer);
+        erc20_reward6.approve(address(stakeContract_reward6_staking18), type(uint256).max);
+        // erc20_reward6.transfer(address(stakeContract_reward6_staking18), 100e6);
+        stakeContract_reward6_staking18.depositRewardTokens(100e6);
+        vm.stopPrank();
     }
 
     //===== Reward Token 6 Decimals, Staking Token 18 Decimals =====//
@@ -640,7 +663,7 @@ contract Macro_TokenStake_Rewards18_Staking6_Test is BaseTest {
             )
         );
 
-        stakeContract_reward18_staking6 = TokenStake(getContract("TokenStake"));
+        stakeContract_reward18_staking6 = TokenStake(payable(getContract("TokenStake")));
 
         stakerOne = address(0x345);
 
@@ -655,8 +678,11 @@ contract Macro_TokenStake_Rewards18_Staking6_Test is BaseTest {
         erc20_staking6.approve(address(stakeContract_reward18_staking6), type(uint256).max);
 
         // transfer 100 reward tokens
-        vm.prank(deployer);
-        erc20_reward18.transfer(address(stakeContract_reward18_staking6), 100e18);
+        vm.startPrank(deployer);
+        erc20_reward18.approve(address(stakeContract_reward18_staking6), type(uint256).max);
+        // erc20_reward18.transfer(address(stakeContract_reward18_staking6), 100e18);
+        stakeContract_reward18_staking6.depositRewardTokens(100e18);
+        vm.stopPrank();
     }
 
     //===== Reward Token 18 Decimals, Staking Token 6 Decimals =====//
@@ -714,7 +740,7 @@ contract Macro_TokenStakeTest is BaseTest {
         // mint reward tokens to contract admin
         erc20.mint(deployer, 1000 ether);
 
-        stakeContract = TokenStake(getContract("TokenStake"));
+        stakeContract = TokenStake(payable(getContract("TokenStake")));
 
         // set approvals
         vm.prank(stakerOne);
@@ -722,8 +748,11 @@ contract Macro_TokenStakeTest is BaseTest {
         vm.prank(stakerTwo);
         erc20Aux.approve(address(stakeContract), type(uint256).max);
 
-        vm.prank(deployer);
-        erc20.transfer(address(stakeContract), 100 ether);
+        vm.startPrank(deployer);
+        erc20.approve(address(stakeContract), type(uint256).max);
+        // erc20.transfer(address(stakeContract), 100 ether);
+        stakeContract.depositRewardTokens(100 ether);
+        vm.stopPrank();
     }
 
     // Demostrate setting unitTime to 0 locks the tokens irreversibly
@@ -786,7 +815,7 @@ contract Macro_TokenStake_Tax is BaseTest {
     function setUp() public override {
         super.setUp();
 
-        stakeContract = TokenStake(getContract("TokenStake"));
+        stakeContract = TokenStake(payable(getContract("TokenStake")));
 
         // mint reward tokens to contract admin
         erc20.mint(deployer, tokenAmount);
@@ -800,8 +829,11 @@ contract Macro_TokenStake_Tax is BaseTest {
         vm.prank(stakerOne);
         erc20Aux.approve(address(stakeContract), type(uint256).max);
 
-        vm.prank(deployer);
-        erc20.transfer(address(stakeContract), 100 ether);
+        vm.startPrank(deployer);
+        erc20.approve(address(stakeContract), type(uint256).max);
+        // erc20.transfer(address(stakeContract), 100 ether);
+        stakeContract.depositRewardTokens(100 ether);
+        vm.stopPrank();
     }
 
     // Demonstrate griefer can drain staked tokens for other users

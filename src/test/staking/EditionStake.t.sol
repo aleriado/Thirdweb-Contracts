@@ -33,7 +33,7 @@ contract EditionStakeTest is BaseTest {
 
         erc20.mint(deployer, 1000 ether); // mint reward tokens to contract admin
 
-        stakeContract = EditionStake(getContract("EditionStake"));
+        stakeContract = EditionStake(payable(getContract("EditionStake")));
 
         // set approvals
         vm.prank(stakerOne);
@@ -42,8 +42,12 @@ contract EditionStakeTest is BaseTest {
         vm.prank(stakerTwo);
         erc1155.setApprovalForAll(address(stakeContract), true);
 
-        vm.prank(deployer);
-        erc20.transfer(address(stakeContract), 100 ether);
+        vm.startPrank(deployer);
+        erc20.approve(address(stakeContract), type(uint256).max);
+        stakeContract.depositRewardTokens(100 ether);
+        // erc20.transfer(address(stakeContract), 100 ether);
+        vm.stopPrank();
+        assertEq(stakeContract.getRewardTokenBalance(), 100 ether);
     }
 
     /*///////////////////////////////////////////////////////////////
@@ -234,13 +238,20 @@ contract EditionStakeTest is BaseTest {
         vm.roll(100);
         vm.warp(1000);
 
+        uint256 rewardBalanceBefore = stakeContract.getRewardTokenBalance();
         vm.prank(stakerOne);
         stakeContract.claimRewards(0);
+        uint256 rewardBalanceAfter = stakeContract.getRewardTokenBalance();
 
         // check reward balances
         assertEq(
             erc20.balanceOf(stakerOne),
             ((((block.timestamp - timeOfLastUpdate_one) * 50) * defaultRewardsPerUnitTime) / defaultTimeUnit)
+        );
+        assertEq(
+            rewardBalanceAfter,
+            rewardBalanceBefore -
+                ((((block.timestamp - timeOfLastUpdate_one) * 50) * defaultRewardsPerUnitTime) / defaultTimeUnit)
         );
 
         // check available rewards after claiming
@@ -260,13 +271,20 @@ contract EditionStakeTest is BaseTest {
         vm.roll(200);
         vm.warp(2000);
 
+        rewardBalanceBefore = stakeContract.getRewardTokenBalance();
         vm.prank(stakerTwo);
         stakeContract.claimRewards(1);
+        rewardBalanceAfter = stakeContract.getRewardTokenBalance();
 
         // check reward balances
         assertEq(
             erc20.balanceOf(stakerTwo),
             ((((block.timestamp - timeOfLastUpdate_two) * 20) * defaultRewardsPerUnitTime) / defaultTimeUnit)
+        );
+        assertEq(
+            rewardBalanceAfter,
+            rewardBalanceBefore -
+                ((((block.timestamp - timeOfLastUpdate_two) * 20) * defaultRewardsPerUnitTime) / defaultTimeUnit)
         );
 
         // check available rewards after claiming -- stakerTwo
@@ -337,13 +355,20 @@ contract EditionStakeTest is BaseTest {
         vm.roll(100);
         vm.warp(1000);
 
+        uint256 rewardBalanceBefore = stakeContract.getRewardTokenBalance();
         vm.prank(stakerOne);
         stakeContract.claimRewards(0);
+        uint256 rewardBalanceAfter = stakeContract.getRewardTokenBalance();
 
         // check reward balances
         assertEq(
             erc20.balanceOf(stakerOne),
             ((((block.timestamp - timeOfLastUpdate_one) * 50) * defaultRewardsPerUnitTime) / defaultTimeUnit)
+        );
+        assertEq(
+            rewardBalanceAfter,
+            rewardBalanceBefore -
+                ((((block.timestamp - timeOfLastUpdate_one) * 50) * defaultRewardsPerUnitTime) / defaultTimeUnit)
         );
 
         // check available rewards after claiming
@@ -363,13 +388,20 @@ contract EditionStakeTest is BaseTest {
         vm.roll(200);
         vm.warp(2000);
 
+        rewardBalanceBefore = stakeContract.getRewardTokenBalance();
         vm.prank(stakerTwo);
         stakeContract.claimRewards(0);
+        rewardBalanceAfter = stakeContract.getRewardTokenBalance();
 
         // check reward balances
         assertEq(
             erc20.balanceOf(stakerTwo),
             ((((block.timestamp - timeOfLastUpdate_two) * 20) * defaultRewardsPerUnitTime) / defaultTimeUnit)
+        );
+        assertEq(
+            rewardBalanceAfter,
+            rewardBalanceBefore -
+                ((((block.timestamp - timeOfLastUpdate_two) * 20) * defaultRewardsPerUnitTime) / defaultTimeUnit)
         );
 
         // check available rewards after claiming -- stakerTwo
@@ -1043,7 +1075,7 @@ contract Macro_EditionStakeTest is BaseTest {
         // mint reward tokens to contract admin
         erc20.mint(deployer, 1000 ether);
 
-        stakeContract = EditionStake(getContract("EditionStake"));
+        stakeContract = EditionStake(payable(getContract("EditionStake")));
 
         // set approval
         vm.prank(stakerOne);
