@@ -1152,6 +1152,23 @@ event ApprovalForAll(address indexed owner, address indexed operator, bool appro
 | operator `indexed` | address | undefined |
 | approved  | bool | undefined |
 
+### BatchMetadataUpdate
+
+```solidity
+event BatchMetadataUpdate(uint256 _fromTokenId, uint256 _toTokenId)
+```
+
+
+
+
+
+#### Parameters
+
+| Name | Type | Description |
+|---|---|---|
+| _fromTokenId  | uint256 | undefined |
+| _toTokenId  | uint256 | undefined |
+
 ### ClaimConditionsUpdated
 
 ```solidity
@@ -1237,6 +1254,22 @@ event Initialized(uint8 version)
 | Name | Type | Description |
 |---|---|---|
 | version  | uint8 | undefined |
+
+### MetadataUpdate
+
+```solidity
+event MetadataUpdate(uint256 _tokenId)
+```
+
+
+
+
+
+#### Parameters
+
+| Name | Type | Description |
+|---|---|---|
+| _tokenId  | uint256 | undefined |
 
 ### OperatorRestriction
 
